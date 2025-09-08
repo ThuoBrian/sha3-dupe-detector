@@ -35,7 +35,7 @@ pub fn generate_random_phrases() -> Vec<&'static str> {
 
 pub fn analyze_duplicates(phrases: &[&str]) {
     let mut phrase_hashes: HashMap<_, (usize, &str)> = HashMap::new();
-    println!("/nTotal Number Of Phrases: {}", phrases.len());
+    println!("\n Total Number Of Phrases: {}", phrases.len());
 
     for phrase in phrases {
         let hash = Sha3_256::digest(phrase.as_bytes());
@@ -55,7 +55,7 @@ pub fn analyze_duplicates(phrases: &[&str]) {
         }
     }
 
-    println!("Total Unique Phrases: {}", total_unique_phrases);
+    println!("\nTotal Unique Phrases: {}", total_unique_phrases);
     println!("Duplicate Phrases: {}", num_duplicate_phrases);
     println!("Total Duplicates: {}", num_total_duplicates);
 }
